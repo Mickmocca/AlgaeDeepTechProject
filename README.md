@@ -1,71 +1,58 @@
-# Biomass Time-Series Prediction Pipeline
+# Biomass Prediction System with Direct Multi-Horizon Forecasting and Agentic RAG
 
-## 1. Project Overview
+## Project Overview
 
-### Problem Statement
-This project focuses on predicting biomass growth in algae-based air purification systems under real laboratory constraints. The data is limited, noisy, and collected from heterogeneous academic sources, making conventional forecasting approaches unreliable due to error compounding and non-stationary biological behavior.
-
-### Real-world Application
-- Supports experimental analysis and planning for algae cultivation systems
-- Designed for practical lab usage rather than offline benchmark optimization
-
-This work was conducted after completing the Super AI Engineer Program (1-month intensive) and continued through a research internship bridging industry-level AI training and academic research deployment.
+This repository presents a biomass prediction system for algae-based air purification
+experiments under real laboratory constraints. It integrates a direct multi-horizon
+time-series forecasting pipeline with an agentic RAG-based feature extraction system to
+enable reliable modeling from limited experimental data and unstructured academic papers.
 
 ---
 
-## 2. System Pipeline
+## System Pipeline
 
-Raw time-series data collected from academic papers  
-→ Data cleaning (handling missing signals and algae death)  
-→ Exploratory data analysis to identify biological behavior patterns  
-→ DTW-based behavior classification  
-→ Feature integration (DTW class, light intensity, CO₂ concentration)  
-→ Small-data-aware train/test splitting  
-→ Multi-horizon model training  
-→ Biomass prediction output
+Raw experimental data and academic papers  
+→ Data cleaning and validation  
+→ DTW-based behavioral clustering  
+→ Feature integration (DTW cluster, light intensity, CO₂ concentration)  
+→ Direct multi-horizon forecasting (per-horizon independent models)  
+→ Evaluation and laboratory usage  
 
----
-
-## 3. Key Ideas
-
-### Why Dynamic Time Warping (DTW)
-Biomass growth curves exhibit similar shapes with temporal misalignment due to biological variability. DTW enables classification of these behaviors independent of time shifts, allowing high-level temporal patterns to be extracted as features rather than relying solely on raw signals.
-
-### Why Multi-Horizon Modeling
-Recursive forecasting introduces severe error compounding in small datasets. Each forecast horizon is therefore trained independently to ensure stability and reliability over longer prediction windows.
-
-### Why Only Real Observed Data Is Used
-Predicted values amplify noise and bias when reused as inputs. This pipeline strictly avoids feeding predictions back into the model, prioritizing robustness and causal correctness over artificial horizon extension.
+In parallel, an agentic RAG pipeline extracts structured experimental variables from
+unstructured documents to support downstream modeling.
 
 ---
 
-## 4. Results
+## Key Ideas
 
-### Evaluation
-- Achieved practically acceptable accuracy under severe data limitations
-- Performance evaluated per horizon to avoid misleading aggregate metrics
-
-### Practical Outcome
-- Predictions were usable in real laboratory workflows
-- Model outputs supported experimental decision-making rather than theoretical evaluation only
+- DTW clustering captures behavior-level temporal patterns invariant to time shifts.
+- Direct multi-horizon forecasting avoids recursive error compounding by training
+  independent models per forecast horizon.
+- Agentic RAG performs structured feature extraction using candidate generation,
+  rule-based validation, and LLM-based selection rather than direct QA.
 
 ---
 
-## 5. My Role
+## Results
 
-### Responsibilities
-- Collected and consolidated data from multiple academic papers
-- Cleaned time-series data, including handling algae death and corrupted signals
-- Performed exploratory data analysis to understand biological growth behavior
-- Designed and implemented DTW-based temporal behavior classification
-- Engineered features including DTW classes, light intensity, and CO₂ concentration
-- Designed the multi-horizon forecasting strategy
-- Defined train/test splitting logic tailored to extremely limited data regimes
+- Practically acceptable accuracy under severe data limitations
+- Evaluation performed per forecast horizon using RMSE, MAE, and sMAPE
+- Predictions validated and used in real laboratory workflows
 
-This project was developed collaboratively with another intern, with clear ownership over data processing, modeling decisions, and system design.
+---
+
+## My Role
+
+- Data collection from academic papers
+- Data cleaning and exploratory analysis
+- DTW-based behavioral feature design
+- Direct multi-horizon forecasting strategy
+- Agentic RAG system design for feature extraction
+- End-to-end system integration and evaluation
 
 ---
 
 ## Notes
 
-This project reflects real research constraints, including limited data availability, biological noise, and deployment requirements. The emphasis is on engineering judgment, system robustness, and practical usability rather than benchmark-driven performance.
+This repository emphasizes system-level thinking, robustness, and engineering discipline.
+It is not intended as a benchmark-optimized or toy demonstration.
