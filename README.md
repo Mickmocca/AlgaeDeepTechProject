@@ -3,7 +3,7 @@
 ## Project Overview
 
 This repository presents a biomass prediction system for algae-based air purification
-experiments under real laboratory constraints. It integrates a direct multi-horizon
+experiments (MICROCAP) under real laboratory constraints. It integrates a direct multi-horizon
 time-series forecasting pipeline with an agentic RAG-based feature extraction system to
 enable reliable modeling from limited experimental data and unstructured academic papers.
 
@@ -50,6 +50,7 @@ unstructured documents to support downstream modeling.
 - Agentic RAG system design for feature extraction
 - End-to-end system integration and evaluation
 
+This project was developed collaboratively with another intern, with clear ownership over data processing, modeling decisions, and system design.
 ---
 
 ## Notes
