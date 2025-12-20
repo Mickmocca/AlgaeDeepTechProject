@@ -1,136 +1,71 @@
-# Time-Series Forecasting and RAG-based Research Pipeline
+# Biomass Time-Series Prediction Pipeline
 
-## Overview
+## 1. Project Overview
 
-This repository contains two applied machine learning pipelines developed under real research and deployment constraints:
+### Problem Statement
+This project focuses on predicting biomass growth in algae-based air purification systems under real laboratory constraints. The data is limited, noisy, and collected from heterogeneous academic sources, making conventional forecasting approaches unreliable due to error compounding and non-stationary biological behavior.
 
-1. A time-series forecasting pipeline designed for small, noisy experimental datasets  
-2. A Retrieval-Augmented Generation (RAG) pipeline for structured information extraction from academic PDFs  
+### Real-world Application
+- Supports experimental analysis and planning for algae cultivation systems
+- Designed for practical lab usage rather than offline benchmark optimization
 
-The project emphasizes system design, robustness, and engineering decision-making rather than model novelty or benchmark-driven optimization.
-
----
-
-## System Architecture
-
-The repository is organized into two independent but conceptually aligned pipelines:
-
-Time-Series Forecasting  
-- cross-validation.py  
-- model_train.ipynb  
-
-RAG Pipeline  
-- rag_pipeline.ipynb  
-
-Both pipelines are designed with strong emphasis on data constraints, causal correctness, interpretability, and practical usability in research environments.
+This work was conducted after completing the Super AI Engineer Program (1-month intensive) and continued through a research internship bridging industry-level AI training and academic research deployment.
 
 ---
 
-## 1. Time-Series Forecasting Pipeline
+## 2. System Pipeline
 
-### Purpose
-
-This pipeline targets forecasting problems where dataset size is limited, signals are noisy or partially missing, and temporal dependency must be strictly respected. Recursive forecasting approaches are intentionally avoided due to error accumulation risks.
-
-The goal is reliable multi-step forecasting suitable for real experimental usage.
-
----
-
-### Design Principles
-
-- Non-recursive forecasting using only real observed values  
-- Multi-horizon modeling with independently trained horizons  
-- Explicit integration of external explanatory features  
-- Time-aware evaluation to prevent information leakage  
+Raw time-series data collected from academic papers  
+→ Data cleaning (handling missing signals and algae death)  
+→ Exploratory data analysis to identify biological behavior patterns  
+→ DTW-based behavior classification  
+→ Feature integration (DTW class, light intensity, CO₂ concentration)  
+→ Small-data-aware train/test splitting  
+→ Multi-horizon model training  
+→ Biomass prediction output
 
 ---
 
-### Pipeline Flow
+## 3. Key Ideas
 
-Raw Experimental Data  
-→ Data Cleaning and Validation  
-→ Lag Feature Construction  
-→ External Feature Integration  
-→ Panelized Time-Series Construction  
-→ Time-Aware Cross Validation  
-→ Horizon-Specific Model Training  
-→ Evaluation and Deployment  
+### Why Dynamic Time Warping (DTW)
+Biomass growth curves exhibit similar shapes with temporal misalignment due to biological variability. DTW enables classification of these behaviors independent of time shifts, allowing high-level temporal patterns to be extracted as features rather than relying solely on raw signals.
 
----
+### Why Multi-Horizon Modeling
+Recursive forecasting introduces severe error compounding in small datasets. Each forecast horizon is therefore trained independently to ensure stability and reliability over longer prediction windows.
 
-### Module Descriptions
-
-cross-validation.py  
-Core training and evaluation script responsible for lag feature generation, panelized time-series handling, time-aware train/test splitting, multi-horizon cross-validation, and safe hardware fallback logic.  
-This module enforces causal correctness while maximizing data efficiency under small-sample constraints.
-
-model_train.ipynb  
-Exploratory and analysis notebook used for feature behavior inspection, horizon-wise performance analysis, and error pattern diagnosis.  
-This notebook supports engineering reasoning and validation rather than production execution.
+### Why Only Real Observed Data Is Used
+Predicted values amplify noise and bias when reused as inputs. This pipeline strictly avoids feeding predictions back into the model, prioritizing robustness and causal correctness over artificial horizon extension.
 
 ---
 
-### Modeling Rationale
+## 4. Results
 
-Lag-based models are favored over deep autoregressive architectures due to higher interpretability and stability in limited-data regimes. Structural discipline is prioritized over model complexity, and reliability is preferred over marginal accuracy gains.
+### Evaluation
+- Achieved practically acceptable accuracy under severe data limitations
+- Performance evaluated per horizon to avoid misleading aggregate metrics
 
----
-
-## 2. Retrieval-Augmented Generation (RAG) Pipeline
-
-### Purpose
-
-This pipeline assists research workflows by enabling structured querying over academic documents containing dense technical text, figures embedded as images, and long-form explanations unsuitable for naive chunking.
-
-The objective is grounded, source-aware knowledge retrieval rather than conversational question answering.
+### Practical Outcome
+- Predictions were usable in real laboratory workflows
+- Model outputs supported experimental decision-making rather than theoretical evaluation only
 
 ---
 
-### Pipeline Flow
+## 5. My Role
 
-Academic PDF  
-→ Document Parsing  
-→ Text and Image Caption Extraction  
-→ Semantic Chunking  
-→ Embedding and Indexing  
-→ Context Retrieval  
-→ LLM-based Answer Generation  
+### Responsibilities
+- Collected and consolidated data from multiple academic papers
+- Cleaned time-series data, including handling algae death and corrupted signals
+- Performed exploratory data analysis to understand biological growth behavior
+- Designed and implemented DTW-based temporal behavior classification
+- Engineered features including DTW classes, light intensity, and CO₂ concentration
+- Designed the multi-horizon forecasting strategy
+- Defined train/test splitting logic tailored to extremely limited data regimes
 
----
-
-### Module Description
-
-rag_pipeline.ipynb  
-Implements the full RAG workflow including PDF parsing, semantic chunking, image-caption alignment, embedding-based retrieval, and LLM-grounded answer synthesis.  
-Design choices focus on minimizing hallucination and preserving academic context.
-
----
-
-### Design Characteristics
-
-- Operates on real academic PDFs rather than pre-cleaned text  
-- Treats figures and images as information sources  
-- Explicitly controls chunk boundaries and retrieval scope  
-- Intended for research assistance and technical review  
-
----
-
-## Engineering Philosophy
-
-This project prioritizes correctness over convenience, structural clarity over algorithmic novelty, and explicit trade-offs over black-box performance.  
-All components are designed to remain robust under data scarcity, noisy signals, and real research constraints.
-
----
-
-## Intended Audience
-
-- Research laboratories  
-- Applied machine learning and AI engineers  
-- Students preparing for graduate-level study in AI or Computer Engineering  
+This project was developed collaboratively with another intern, with clear ownership over data processing, modeling decisions, and system design.
 
 ---
 
 ## Notes
 
-This repository reflects engineering decisions made under real constraints.  
-The objective is to demonstrate system-level thinking and engineering maturity rather than leaderboard-oriented optimization.
+This project reflects real research constraints, including limited data availability, biological noise, and deployment requirements. The emphasis is on engineering judgment, system robustness, and practical usability rather than benchmark-driven performance.
